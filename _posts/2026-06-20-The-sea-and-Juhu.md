@@ -228,13 +228,13 @@ img.smiley,
    previous_url="/blog/2026/06/19/Kanheri-Caves/"
    previous_title="Kanheri Caves" %}
 
-This last part is not a single day. It is the water that kept returning through the trip: first at the end of [my South Mumbai walk](/blog/2026/06/18/South-Mumbai/), then at Juhu after [Kanheri](/blog/2026/06/19/Kanheri-Caves/), and finally from the plane.
+This is the last part of our Mumbai trip. We saw the sea a few times during the trip: at the end of [my South Mumbai walk](/blog/2026/06/18/South-Mumbai/), after visiting [Kanheri Caves](/blog/2026/06/19/Kanheri-Caves/), and once more from the plane on our way back.
 
-**18 June, evening.** We had reached the sea at the Gateway, but the day did not end there. We stayed with the water as the light changed.
+**18 June, evening.** We had visited the Gateway earlier that day and spent some time by the sea. We stayed there for a while as the evening went by.
 
 ## Buildings, and the sea under them
 
-The city is tall along this coast. Glass, cranes, one tower after another. From the road they fill the sky; from the water they become a line on the far side.
+There are many tall buildings and cranes along this part of Mumbai. From the road, they look very large. From across the water, they appear together as part of the skyline.
 
 <div class="inline-photo">
   <a href="/assets/img/mumbai-sea/IMG20260618140337.jpg" class="lb-trigger" data-caption="Through the glass">
@@ -250,7 +250,7 @@ The city is tall along this coast. Glass, cranes, one tower after another. From 
   <div class="desc">One tower</div>
 </div>
 
-Then the water opens, and the skyline sits on the far side.
+A little further along, we got a clear view of the skyline across the water.
 
 <div class="inline-photo">
   <a href="/assets/img/mumbai-sea/IMG20260618182301.jpg" class="lb-trigger" data-caption="The skyline, across the water">
@@ -261,7 +261,7 @@ Then the water opens, and the skyline sits on the far side.
 
 ## The sea turning gold
 
-Then the sun drops behind the towers, and the sea turns gold. This was the beautiful side of the coast.
+As the sun went down behind the buildings, the water turned golden. We stood there for a while, watching the sunset.
 
 <div class="inline-photo portrait">
   <a href="/assets/img/mumbai-sea/IMG20260618190014.jpg" class="lb-trigger" data-caption="The sun, behind the towers">
@@ -277,7 +277,7 @@ Then the sun drops behind the towers, and the sea turns gold. This was the beaut
   <div class="desc">Gold on the water</div>
 </div>
 
-Concrete blocks along the shore, to break the waves. The city is still there, past them.
+There were concrete blocks along the shore, and people were out for their evening walks. As it got darker, the city lights started coming on.
 
 <div class="inline-photo">
   <a href="/assets/img/mumbai-sea/IMG20260618192659.jpg" class="lb-trigger" data-caption="Along the shore">
@@ -286,7 +286,7 @@ Concrete blocks along the shore, to break the waves. The city is still there, pa
   <div class="desc">Along the shore</div>
 </div>
 
-People out walking. The road runs beside the water, and the lights come on.
+There were quite a few people walking along the road beside the water.
 
 <div class="inline-photo">
   <a href="/assets/img/mumbai-sea/IMG20260618193134.jpg" class="lb-trigger" data-caption="The promenade">
@@ -309,7 +309,7 @@ People out walking. The road runs beside the water, and the lights come on.
   <div class="desc">The city along the coast</div>
 </div>
 
-A moon over the towers.
+We could also see the moon above the buildings. It was nice to spend some time there and take it all in.
 
 <div class="inline-photo portrait">
   <a href="/assets/img/mumbai-sea/IMG20260618193750.jpg" class="lb-trigger" data-caption="A moon over the towers">
@@ -318,7 +318,7 @@ A moon over the towers.
   <div class="desc">A moon over the towers</div>
 </div>
 
-Two people walking the edge of the water, and the city lit across the bay.
+A couple of people were walking beside the water, with the city lights across the bay.
 
 <div class="inline-photo">
   <a href="/assets/img/mumbai-sea/IMG20260618194356.jpg" class="lb-trigger" data-caption="Along the water">
@@ -327,7 +327,7 @@ Two people walking the edge of the water, and the city lit across the bay.
   <div class="desc">Along the water</div>
 </div>
 
-One tower, every window lit.
+One of the towers had almost all its windows lit up.
 
 <div class="inline-photo">
   <a href="/assets/img/mumbai-sea/IMG20260618204007.jpg" class="lb-trigger" data-caption="Every window lit">
@@ -338,9 +338,9 @@ One tower, every window lit.
 
 ## Juhu, after Kanheri
 
-The next evening, after a day of basalt, caves, and forest, we went to Juhu. The sea was waiting at the other end of the day again.
+The next evening, after visiting Kanheri Caves, we went to Juhu beach.
 
-The beach is beautiful. The sun on the water, people standing in the shallows, a palm over the sand.
+When we reached, the sun was setting and many people were enjoying the water. It was a nice evening at the beach.
 
 <div class="inline-photo">
   <a href="/assets/img/mumbai-sea/IMG20260619190516.jpg" class="lb-trigger" data-caption="The sun on the water">
@@ -356,9 +356,7 @@ The beach is beautiful. The sun on the water, people standing in the shallows, a
   <div class="desc">Juhu</div>
 </div>
 
-Then we looked down at the sand.
-
-Plastic, cloth, a pile of it in a puddle. Someone walking past. The sunset was still there, people were still in the water, and this was the same beach. We were shocked.
+As we walked along the beach, we noticed a lot of waste on the sand. There was plastic and old cloth lying around, in some places gathered in piles. It was surprising to see this when so many people were enjoying the beach nearby.
 
 <div class="inline-photo">
   <a href="/assets/img/mumbai-sea/IMG20260619190552.jpg" class="lb-trigger" data-caption="On the sand">
@@ -374,11 +372,15 @@ Plastic, cloth, a pile of it in a puddle. Someone walking past. The sunset was s
   <div class="desc">A pile of it</div>
 </div>
 
-We read later what keeps happening here. Waste thrown into drains and nullahs goes out to sea, and high tides push it back onto the shore. Juhu gets the worst of it. After a week of heavy rain this monsoon, the BMC cleared more than 2,500 tonnes of plastic, thermocol, and clothes from Mumbai's beaches. Juhu alone accounted for about 1,824 tonnes. [The Indian Express wrote it up](https://indianexpress.com/article/cities/mumbai/mumbai-beaches-garbage-monsoon-bmc-cleanup-drive-10804833/).
+Later, we read about why this happens. Waste from drains and nullahs can reach the sea, and the tides can bring it back to the shore. Juhu seems to be badly affected by this.
+
+I later came across a report in *The Indian Express* about a beach-cleaning drive after a week of heavy rain. The BMC had cleared more than 2,500 tonnes of plastic, thermocol and clothes from Mumbai's beaches. About 1,824 tonnes came from Juhu alone. [Read the report in The Indian Express](https://indianexpress.com/article/cities/mumbai/mumbai-beaches-garbage-monsoon-bmc-cleanup-drive-10804833/).
+
+It was quite upsetting to see the beach like this. So much plastic and other waste had collected on the sand. It makes you wonder how much of it ends up in the sea and how it affects marine life. It is a beautiful place, and it is concerning to see it slowly being affected by all this waste.
 
 ## The next day, from the plane
 
-From the plane, the separate pieces became one coast. Buildings packed to the water, the curve of the bay, ships out on the sea. Beautiful from up there. And we had just stood on the sand where the garbage comes back.
+The next day, we saw the coastline again from the plane. From above, we could see the buildings, the bay and ships out at sea. It was a lovely view.
 
 <div class="inline-photo">
   <a href="/assets/img/mumbai-sea/IMG20260620171817.jpg" class="lb-trigger" data-caption="The coast">
@@ -394,7 +396,9 @@ From the plane, the separate pieces became one coast. Buildings packed to the wa
   <div class="desc">The bay</div>
 </div>
 
-That is how this Mumbai journey ends for us: the skyline, the sunset, the beach, and what the tide leaves behind. The beautiful side and the shocking side belong to the same sea.
+We saw many different sides of Mumbai during this trip: its old buildings, busy streets, caves, greenery and beaches. We came back with lots of photographs and memories. The visit to Juhu also reminded us that these places need to be looked after.
+
+And with that, our Mumbai trip comes to an end.
 
 <div class="lb-overlay" id="lb-overlay" aria-hidden="true">
   <button type="button" class="lb-close" id="lb-close" aria-label="Close">&times;</button>
