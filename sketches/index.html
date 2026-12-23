@@ -12,22 +12,20 @@ nav_item: sketches
   <p> Just sharing some random Sketches, even though my sketches doesn’t look great I love to draw, hoping one day I will improve. <img src="/assets/img/icons/smile.png"> </p>
 </div>
 
-{% for sketch in site.data.sketches %}
-  <div class="border-bottom border-light-gray mt4 mb4 pb3 circle-line">
-    {% for link in sketch.links %}
-      <div>
-        <h3>{{ sketch.name }}</h3><br/>
-        <img src="{{ link.url }}">
-        <p>{{ sketch.description }}</p>{% unless forloop.last %},{% endunless %}
-      </div>
-    {% endfor %}
-    <p class="h6 mb0 tight-line-height">
-    </p>
-    <p class="h5 mt0">
-      {% if sketch.date != "" %}
-      Date:
-      <time class="inline" datetime="{{ sketch.date | date:"%Y-%m-%d" }}">{{ sketch.date | date_to_string }}</time>
-      {% endif %}
-    </p>
-  </div>
+{% include snap_grid.html %}
+
+<div class="snap-masonry is-large">
+{% for snap in site.data.sketches[0].snaps %}
+  {% assign photo_id = snap.src | split: '/' | last | remove: '.jpg' %}
+  <figure class="snap-card" style="margin-left:0;margin-right:0;margin-top:0">
+    <a href="/sketches/photo/{{ photo_id }}/"
+       aria-label="Open {{ snap.caption | escape }}">
+      <img src="{{ snap.src }}"
+           alt="{{ snap.caption | escape }}"
+           loading="lazy"
+           decoding="async">
+    </a>
+    <figcaption class="caption">{{ snap.caption }}</figcaption>
+  </figure>
 {% endfor %}
+</div>

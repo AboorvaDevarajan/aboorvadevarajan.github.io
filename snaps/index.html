@@ -175,148 +175,6 @@ render_with_liquid: true
 }
 
 /* =====================================
-   LIGHTBOX
-===================================== */
-
-.lb-overlay {
-  display: none;
-  position: fixed;
-  z-index: 9999;
-  inset: 0;
-  background: rgba(0,0,0,0.96);
-  overflow-y: auto;
-  box-sizing: border-box;
-  padding: 3.5rem 1.5rem 2rem;
-}
-
-.lb-overlay.is-open {
-  display: block;
-}
-
-.lb-content {
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 100%;
-}
-
-.lb-image-wrap {
-  width: 100%;
-  min-height: 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.lb-overlay img {
-  max-width: 100%;
-  max-height: 55vh;
-  object-fit: contain;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.5);
-}
-
-.lb-caption {
-  color: #fff;
-  font-size: 0.95rem;
-  text-align: center;
-  padding: 1rem 0 1.5rem;
-  line-height: 1.5;
-}
-
-.lb-counter {
-  position: absolute;
-  top: 1.2rem;
-  left: 1.5rem;
-  color: rgba(255,255,255,0.75);
-  font-size: 0.85rem;
-}
-
-.lb-btn {
-  position: fixed;
-  top: 28%;
-  transform: translateY(-50%);
-  background: transparent;
-  border: none;
-  color: #fff;
-  font-size: 2.5rem;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0.5rem 0.75rem;
-  opacity: 0.8;
-}
-
-.lb-btn:hover,
-.lb-close:hover {
-  opacity: 1;
-}
-
-.lb-prev {
-  left: 0.5rem;
-}
-
-.lb-next {
-  right: 0.5rem;
-}
-
-.lb-close {
-  position: fixed;
-  top: 0.75rem;
-  right: 1rem;
-  background: transparent;
-  border: none;
-  color: #fff;
-  font-size: 2rem;
-  cursor: pointer;
-  opacity: 0.85;
-  z-index: 2;
-}
-
-/* =====================================
-   PHOTO DISCUSSION
-===================================== */
-
-.photo-discussion {
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto 2rem;
-  padding: 1.5rem;
-  background: #fff;
-  border-radius: 12px;
-  color: #222;
-  box-sizing: border-box;
-}
-
-.photo-discussion h3 {
-  font-size: 1.25rem;
-  font-weight: 500;
-  margin: 0 0 0.4rem;
-}
-
-.photo-discussion > p {
-  color: #777;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin: 0 0 1.5rem;
-}
-
-.photo-discussion .giscus {
-  width: 100%;
-}
-
-.photo-discussion .discussion-status {
-  color: #777;
-  font-size: 0.85rem;
-  padding: 0.5rem 0;
-}
-
-.photo-discussion .giscus-frame {
-  width: 100%;
-}
-
-/* =====================================
    RESPONSIVE DESIGN
 ===================================== */
 
@@ -356,26 +214,10 @@ render_with_liquid: true
     font-size: 0.8rem;
   }
 
-  .lb-overlay {
-    padding: 3.5rem 0.75rem 1rem;
-  }
 
-  .lb-overlay img {
-    max-height: 38vh;
-  }
 
-  .lb-image-wrap {
-    min-height: 150px;
-  }
 
-  .lb-btn {
-    font-size: 1.8rem;
-    top: 20%;
-  }
 
-  .photo-discussion {
-    padding: 1rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -408,14 +250,9 @@ render_with_liquid: true
     </p>
 
     <p class="description">
-      I enjoy taking pictures of things around me —
-      flowers, birds, trees, animals, places I've visited,
-      beautiful sunsets and little details that I happen
-      to notice.
-
-      I'm no professional photographer. These are simply
-      photographs I've taken along the way, mostly because
-      something caught my eye and I wanted to capture it.
+      I just like taking pics of flowers, birds, trees,
+      animals and sunsets. Not a pro or anything, I see
+      something cool and snap it. 😄
     </p>
 
   </div>
@@ -465,12 +302,12 @@ render_with_liquid: true
 
       {% for snap in group.snaps %}
 
+      {% assign photo_id = snap.src | split: '/' | last | remove: '.jpg' %}
+
       <figure class="snap-card">
 
-        <a href="{{ snap.src }}"
-           class="lb-trigger"
-           data-caption="{{ snap.caption | escape }}"
-           aria-label="View {{ snap.caption | escape }}">
+        <a href="/snaps/photo/{{ photo_id }}/"
+           aria-label="Open {{ snap.caption | escape }}">
 
           <img src="{{ snap.src }}"
                alt="{{ snap.caption | escape }}"
@@ -496,87 +333,8 @@ render_with_liquid: true
 </div>
 
 
-<!-- =====================================
-     LIGHTBOX WITH INDIVIDUAL DISCUSSIONS
-===================================== -->
-
-<div class="lb-overlay"
-     id="lb-overlay"
-     aria-hidden="true"
-     role="dialog"
-     aria-modal="true"
-     aria-label="Photograph viewer">
-
-  <span class="lb-counter" id="lb-counter"></span>
-
-  <button type="button"
-          class="lb-close"
-          id="lb-close"
-          aria-label="Close photograph">
-    &times;
-  </button>
-
-  <button type="button"
-          class="lb-btn lb-prev"
-          id="lb-prev"
-          aria-label="Previous photograph">
-    &#10094;
-  </button>
-
-  <button type="button"
-          class="lb-btn lb-next"
-          id="lb-next"
-          aria-label="Next photograph">
-    &#10095;
-  </button>
-
-  <div class="lb-content">
-
-    <div class="lb-image-wrap">
-
-      <img id="lb-image" src="" alt="">
-
-    </div>
-
-    <div class="lb-caption" id="lb-caption"></div>
-
-    <!-- Individual photo comments -->
-
-    <section class="photo-discussion"
-             aria-label="Comments for this photograph">
-
-      <h3>Discuss this photo</h3>
-
-      <p>
-        Have something to say about this photograph?
-        Feel free to leave a comment.
-      </p>
-
-      <div class="discussion-status"
-           id="discussion-status"
-           aria-live="polite">
-        Comments will appear here.
-      </div>
-
-      <div class="giscus" id="photo-giscus"></div>
-
-    </section>
-
-  </div>
-
-</div>
-
-
-<!-- =====================================
-     FILTERS, LIGHTBOX AND GISCUS
-===================================== -->
-
 <script>
 (function () {
-
-  /* ==================================
-     CATEGORY FILTERS
-  ================================== */
 
   var filters = Array.prototype.slice.call(
     document.querySelectorAll('.snap-filter')
@@ -586,429 +344,53 @@ render_with_liquid: true
     document.querySelectorAll('.snap-section')
   );
 
+  function applyFilter(btn) {
+
+    var id = btn.getAttribute('data-filter');
+
+    filters.forEach(function (b) {
+      var active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    sections.forEach(function (section) {
+      section.style.display =
+        (id === 'all' ||
+         section.getAttribute('data-category') === id)
+          ? ''
+          : 'none';
+    });
+
+  }
+
   filters.forEach(function (btn) {
 
     btn.addEventListener('click', function () {
 
+      applyFilter(btn);
+
+      /* Keep the filter in the URL so "back" from a photo restores it. */
       var id = btn.getAttribute('data-filter');
-
-      filters.forEach(function (b) {
-
-        var active = b === btn;
-
-        b.classList.toggle('is-active', active);
-
-        b.setAttribute(
-          'aria-pressed',
-          active ? 'true' : 'false'
-        );
-
-      });
-
-      sections.forEach(function (section) {
-
-        section.style.display =
-          (id === 'all' ||
-           section.getAttribute('data-category') === id)
-            ? ''
-            : 'none';
-
-      });
-
-    });
-
-  });
-
-
-  /* ==================================
-     LIGHTBOX ELEMENTS
-  ================================== */
-
-  var triggers = Array.prototype.slice.call(
-    document.querySelectorAll('.lb-trigger')
-  );
-
-  if (!triggers.length) return;
-
-  var overlay = document.getElementById('lb-overlay');
-  var image = document.getElementById('lb-image');
-  var caption = document.getElementById('lb-caption');
-  var counter = document.getElementById('lb-counter');
-
-  var btnClose = document.getElementById('lb-close');
-  var btnPrev = document.getElementById('lb-prev');
-  var btnNext = document.getElementById('lb-next');
-
-  var discussionStatus =
-    document.getElementById('discussion-status');
-
-  var index = 0;
-  var previousFocus = null;
-
-
-  function visibleTriggers() {
-
-    return triggers.filter(function (link) {
-
-      var section = link.closest('.snap-section');
-
-      return !section || section.style.display !== 'none';
-
-    });
-
-  }
-
-
-  /* ==================================
-     GISCUS CONFIGURATION
-  ================================== */
-
-  var giscusStarted = false;
-  var giscusReady = false;
-  var giscusObserver = null;
-
-  var currentTerm = '';
-  var initialTerm = '';
-
-  var giscusContainer =
-    document.getElementById('photo-giscus');
-
-
-  /*
-   * Send a configuration update to the
-   * existing Giscus iframe.
-   */
-
-  function updateGiscus(term) {
-
-    currentTerm = term;
-
-    if (!giscusReady) return;
-
-    var iframe = giscusContainer.querySelector(
-      'iframe.giscus-frame'
-    );
-
-    if (!iframe || !iframe.contentWindow) return;
-
-    iframe.contentWindow.postMessage(
-      {
-        giscus: {
-          setConfig: {
-            term: term
-          }
-        }
-      },
-      'https://giscus.app'
-    );
-
-    discussionStatus.textContent =
-      'Loading this photograph\'s discussion...';
-
-  }
-
-
-  /*
-   * Load Giscus only once.
-   * Reuse the same iframe for all photos.
-   */
-
-  function loadGiscus(term) {
-
-    currentTerm = term;
-
-    if (giscusStarted) {
-
-      updateGiscus(term);
-
-      return;
-
-    }
-
-    giscusStarted = true;
-    initialTerm = term;
-
-    discussionStatus.textContent =
-      'Loading comments...';
-
-    /*
-     * Observe the Giscus iframe when it
-     * is created by the external script.
-     */
-
-    giscusObserver = new MutationObserver(function () {
-
-      var iframe = giscusContainer.querySelector(
-        'iframe.giscus-frame'
+      history.replaceState(
+        null, '',
+        id === 'all' ? location.pathname : '#' + id
       );
 
-      if (!iframe) return;
-
-      giscusObserver.disconnect();
-
-      iframe.addEventListener('load', function () {
-
-        giscusReady = true;
-
-        /*
-         * If the visitor navigated to another
-         * photograph while Giscus was loading,
-         * switch to the latest photograph.
-         */
-
-        if (currentTerm !== initialTerm) {
-          updateGiscus(currentTerm);
-        }
-
-        discussionStatus.textContent =
-          'Join the conversation about this photo.';
-
-      }, { once: true });
-
-    });
-
-    giscusObserver.observe(giscusContainer, {
-      childList: true,
-      subtree: true
-    });
-
-
-    var script = document.createElement('script');
-
-    script.src = 'https://giscus.app/client.js';
-
-    script.setAttribute(
-      'data-repo',
-      'AboorvaDevarajan/aboorvadevarajan.github.io'
-    );
-
-    script.setAttribute(
-      'data-repo-id',
-      'MDEwOlJlcG9zaXRvcnkzNTExMDQ3Mg=='
-    );
-
-    script.setAttribute(
-      'data-category',
-      'General'
-    );
-
-    script.setAttribute(
-      'data-category-id',
-      'DIC_kwDOAhe-SM4DOJmL'
-    );
-
-    script.setAttribute(
-      'data-mapping',
-      'specific'
-    );
-
-    script.setAttribute(
-      'data-term',
-      term
-    );
-
-    script.setAttribute(
-      'data-strict',
-      '0'
-    );
-
-    script.setAttribute(
-      'data-reactions-enabled',
-      '1'
-    );
-
-    script.setAttribute(
-      'data-emit-metadata',
-      '0'
-    );
-
-    script.setAttribute(
-      'data-input-position',
-      'bottom'
-    );
-
-    script.setAttribute(
-      'data-theme',
-      'preferred_color_scheme'
-    );
-
-    script.setAttribute(
-      'data-lang',
-      'en'
-    );
-
-    script.setAttribute(
-      'crossorigin',
-      'anonymous'
-    );
-
-    script.async = true;
-
-    script.onerror = function () {
-
-      discussionStatus.textContent =
-        'Unable to load comments. Please try again later.';
-
-    };
-
-    giscusContainer.appendChild(script);
-
-  }
-
-
-  /* ==================================
-     OPEN PHOTOGRAPH
-  ================================== */
-
-  function openAt(i, list) {
-
-    var items = list || visibleTriggers();
-
-    if (!items.length) return;
-
-    index = (i + items.length) % items.length;
-
-    var link = items[index];
-
-    image.src = link.href;
-
-    image.alt =
-      (link.querySelector('img') &&
-       link.querySelector('img').alt) || '';
-
-    caption.textContent =
-      link.getAttribute('data-caption') || '';
-
-    counter.textContent =
-      (index + 1) + ' / ' + items.length;
-
-    /*
-     * Stable, unique discussion identifier.
-     * The same image always maps to the
-     * same GitHub Discussion.
-     */
-
-    var photoTerm = 'snaps-photo:' + link.href;
-
-    loadGiscus(photoTerm);
-
-    overlay.classList.add('is-open');
-
-    overlay.setAttribute('aria-hidden', 'false');
-
-    document.body.style.overflow = 'hidden';
-
-  }
-
-
-  /* ==================================
-     CLOSE PHOTOGRAPH
-  ================================== */
-
-  function closeLb() {
-
-    overlay.classList.remove('is-open');
-
-    overlay.setAttribute('aria-hidden', 'true');
-
-    image.src = '';
-    image.alt = '';
-
-    document.body.style.overflow = '';
-
-    if (previousFocus) {
-
-      previousFocus.focus();
-
-      previousFocus = null;
-
-    }
-
-  }
-
-
-  /* ==================================
-     IMAGE CLICK EVENTS
-  ================================== */
-
-  triggers.forEach(function (link) {
-
-    link.addEventListener('click', function (e) {
-
-      e.preventDefault();
-
-      previousFocus = link;
-
-      var items = visibleTriggers();
-
-      openAt(items.indexOf(link), items);
-
-      btnClose.focus();
-
     });
 
   });
 
+  /* Restore the filter from the URL, e.g. /snaps/#flowers */
+  var wanted = location.hash.slice(1);
 
-  /* ==================================
-     NAVIGATION BUTTONS
-  ================================== */
-
-  btnClose.addEventListener('click', closeLb);
-
-  btnPrev.addEventListener('click', function (e) {
-
-    e.stopPropagation();
-
-    openAt(index - 1);
-
-  });
-
-  btnNext.addEventListener('click', function (e) {
-
-    e.stopPropagation();
-
-    openAt(index + 1);
-
-  });
-
-
-  /* ==================================
-     CLICK OUTSIDE TO CLOSE
-  ================================== */
-
-  overlay.addEventListener('click', function (e) {
-
-    if (e.target === overlay) {
-      closeLb();
-    }
-
-  });
-
-
-  /* ==================================
-     KEYBOARD NAVIGATION
-  ================================== */
-
-  document.addEventListener('keydown', function (e) {
-
-    if (!overlay.classList.contains('is-open')) return;
-
-    if (e.key === 'Escape') {
-      closeLb();
-    }
-
-    if (e.key === 'ArrowLeft') {
-      openAt(index - 1);
-    }
-
-    if (e.key === 'ArrowRight') {
-      openAt(index + 1);
-    }
-
-  });
-
+  if (wanted) {
+    filters.forEach(function (btn) {
+      if (btn.getAttribute('data-filter') === wanted) {
+        applyFilter(btn);
+      }
+    });
+  }
 
 })();
 </script>
-
