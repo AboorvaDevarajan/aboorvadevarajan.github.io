@@ -23,3 +23,7 @@ _site.root-owned.bak/
 # IntelliJ
 *.iml
 .idea
+
+# Bundler
+vendor/bundle/
+.bundle/

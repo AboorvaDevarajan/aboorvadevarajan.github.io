@@ -1,12 +1,13 @@
 source 'https://rubygems.org'
-gem 'jekyll', '3.5.2'
+gem 'jekyll', '~> 4.4'
+gem 'webrick', '~> 1.9'
+gem 'csv'
+gem 'base64'
+gem 'logger'
+gem 'bigdecimal'
 group :jekyll_plugins do
-  gem 'jekyll-redirect-from', '0.12.1'
-  gem 'jekyll-sitemap', '1.1.1'
-  gem 'jekyll-paginate', '1.1.0'
-  gem 'tzinfo', '1.2.3'
-  gem 'tzinfo-data', '1.2017.2'
+  gem 'jekyll-redirect-from'
+  gem 'jekyll-sitemap'
+  gem 'jekyll-paginate'
 end
-
-# https://github.com/jekyll/jekyll-redirect-from/issues/150
-Encoding.default_external = Encoding::UTF_8
+gem 'tzinfo-data', platforms: [:windows]

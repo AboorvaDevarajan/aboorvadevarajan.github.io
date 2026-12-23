@@ -1,0 +1,251 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+  {% include head.html %}
+</head>
+<body>
+  {% include nav.html %}
+
+  {% comment %}
+    Look up this photo (page.photo_id) in _data/snaps.yml, along with its
+    category and its neighbours within that category.
+  {% endcomment %}
+  {% assign data_name = page.data_file | default: 'snaps' %}
+  {% assign photo_base = page.photo_base | default: '/snaps/photo/' %}
+  {% for group in site.data[data_name] %}
+    {% for snap in group.snaps %}
+      {% assign sid = snap.src | split: '/' | last | remove: '.jpg' %}
+      {% if sid == page.photo_id %}
+        {% assign current = snap %}
+        {% assign current_group = group %}
+        {% assign current_index = forloop.index0 %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+
+  {% if page.gallery_url %}
+    {% assign back_url = page.gallery_url %}
+  {% else %}
+    {% capture back_url %}/snaps/#{{ current_group.id }}{% endcapture %}
+  {% endif %}
+
+  {% assign total = current_group.snaps.size %}
+  {% assign prev_index = current_index | minus: 1 %}
+  {% if prev_index < 0 %}{% assign prev_index = total | minus: 1 %}{% endif %}
+  {% assign next_index = current_index | plus: 1 %}
+  {% if next_index >= total %}{% assign next_index = 0 %}{% endif %}
+  {% assign prev_snap = current_group.snaps[prev_index] %}
+  {% assign next_snap = current_group.snaps[next_index] %}
+  {% assign prev_id = prev_snap.src | split: '/' | last | remove: '.jpg' %}
+  {% assign next_id = next_snap.src | split: '/' | last | remove: '.jpg' %}
+
+  <style>
+    .snap-view {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .snap-view .crumbs {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #777;
+      margin: 0 0 1.25rem;
+    }
+
+    .snap-view .crumbs a {
+      color: #555;
+      text-decoration: none;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .snap-view .crumbs a:hover {
+      color: #111;
+      border-color: #111;
+    }
+
+    .snap-view figure {
+      margin: 0;
+      text-align: center;
+    }
+
+    .snap-view .stage {
+      position: relative;
+      background: #f4f4f4;
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+    }
+
+    .snap-view .stage img {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    .snap-view figcaption {
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin: 1.25rem 0 0.25rem;
+      color: #222;
+    }
+
+    .snap-view .meta {
+      font-size: 0.85rem;
+      color: #888;
+      margin: 0 0 1.25rem;
+    }
+
+    .snap-pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0 0 2.5rem;
+    }
+
+    .snap-pager a {
+      flex: 1 1 0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      padding: 0.6rem;
+      border: 1px solid #e2e2e2;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #333;
+      transition: border-color 0.2s ease;
+    }
+
+    .snap-pager a:hover {
+      border-color: #888;
+    }
+
+    .snap-pager .next {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .snap-pager img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex: none;
+    }
+
+    .snap-pager .label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #999;
+    }
+
+    .snap-pager .title {
+      display: block;
+      font-size: 0.95rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .snap-discussion {
+      max-width: 760px;
+      margin: 0 auto 2rem;
+    }
+
+    @media (max-width: 520px) {
+      .snap-view .stage { padding: 0.5rem; }
+      .snap-view figcaption { font-size: 1.15rem; }
+      .snap-pager .title { display: none; }
+    }
+  </style>
+
+  <main class="container block p3">
+    <div class="snap-view">
+
+      <div class="crumbs">
+        <a href="{{ back_url }}">&larr; Back to {{ current_group.title }}</a>
+        <span>{{ current_index | plus: 1 }} of {{ total }}</span>
+      </div>
+
+      <figure>
+        <div class="stage">
+          <img src="{{ current.src }}" alt="{{ current.caption | escape }}">
+        </div>
+        <figcaption>{{ current.caption }}</figcaption>
+        <p class="meta">{% if current.date %}{{ current.date }}{% else %}{{ current_group.title }}{% endif %}</p>
+        {% if current.description %}<p class="meta">{{ current.description }}</p>{% endif %}
+      </figure>
+
+      <nav class="snap-pager" aria-label="More from {{ current_group.title }}">
+        <a class="prev" id="snap-prev" href="{{ photo_base }}{{ prev_id }}/" rel="prev">
+          <img src="{{ prev_snap.src }}" alt="" loading="lazy">
+          <span>
+            <span class="label">&larr; Previous</span>
+            <span class="title">{{ prev_snap.caption }}</span>
+          </span>
+        </a>
+        <a class="next" id="snap-next" href="{{ photo_base }}{{ next_id }}/" rel="next">
+          <img src="{{ next_snap.src }}" alt="" loading="lazy">
+          <span>
+            <span class="label">Next &rarr;</span>
+            <span class="title">{{ next_snap.caption }}</span>
+          </span>
+        </a>
+      </nav>
+
+      <section class="snap-discussion" aria-label="Discussion about this photograph">
+        <script src="https://giscus.app/client.js"
+                data-repo="AboorvaDevarajan/aboorvadevarajan.github.io"
+                data-repo-id="MDEwOlJlcG9zaXRvcnkzNTExMDQ3Mg=="
+                data-category="General"
+                data-category-id="DIC_kwDOAhe-SM4DOJmL"
+                data-mapping="specific"
+                data-term="snaps-photo:{{ current.src }}"
+                data-strict="0"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="bottom"
+                data-theme="light"
+                data-lang="en"
+                data-loading="lazy"
+                crossorigin="anonymous"
+                async>
+        </script>
+      </section>
+
+    </div>
+  </main>
+
+  {% include footer.html %}
+  {% include scripts.html %}
+
+  <script>
+  (function () {
+    document.addEventListener('keydown', function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var t = e.target && e.target.tagName;
+      if (t === 'INPUT' || t === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
+
+      if (e.key === 'ArrowLeft') {
+        location.href = document.getElementById('snap-prev').href;
+      } else if (e.key === 'ArrowRight') {
+        location.href = document.getElementById('snap-next').href;
+      } else if (e.key === 'Escape') {
+        location.href = '{{ back_url }}';
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

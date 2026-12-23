@@ -35,6 +35,24 @@
       caption: Sunflower
     - src: /assets/img/snaps/17.jpg
       caption: Coleus leaves
+    - src: /assets/img/snaps/94.jpg
+      caption: Yellow daisy
+    - src: /assets/img/snaps/95.jpg
+      caption: Pink hollyhock
+    - src: /assets/img/snaps/96.jpg
+      caption: Plum hollyhock
+    - src: /assets/img/snaps/97.jpg
+      caption: Magenta hollyhock
+    - src: /assets/img/snaps/98.jpg
+      caption: Hollyhock pair
+    - src: /assets/img/snaps/99.jpg
+      caption: Deep red hollyhock
+    - src: /assets/img/snaps/105.jpg
+      caption: Tree dahlia
+    - src: /assets/img/snaps/106.jpg
+      caption: Green rosette
+    - src: /assets/img/snaps/115.jpg
+      caption: Cannonball blossoms
 
 - id: birds
   title: Birds
@@ -95,6 +113,16 @@
       caption: Two kites on the ground
     - src: /assets/img/snaps/81.jpg
       caption: Evening paddle
+    - src: /assets/img/snaps/116.jpg
+      caption: Parakeet in the palm
+    - src: /assets/img/snaps/117.jpg
+      caption: Heron in the leaves
+    - src: /assets/img/snaps/118.jpg
+      caption: Kite above the falls
+    - src: /assets/img/snaps/122.jpg
+      caption: Bird and the wire
+    - src: /assets/img/snaps/123.jpg
+      caption: Egret overhead
 
 - id: animals
   title: Animals
@@ -107,6 +135,10 @@
       caption: Lunch
     - src: /assets/img/snaps/33.jpg
       caption: Afternoon shift
+    - src: /assets/img/snaps/90.jpg
+      caption: Out for a slither
+    - src: /assets/img/snaps/124.jpg
+      caption: Squirrel snack
 
 - id: trees
   title: Trees
@@ -117,18 +149,20 @@
       caption: Cut leaf
     - src: /assets/img/snaps/36.jpg
       caption: Spines
-    - src: /assets/img/snaps/37.jpg
-      caption: Roots
     - src: /assets/img/snaps/38.jpg
       caption: Under the banyan
     - src: /assets/img/snaps/39.jpg
       caption: Rings
     - src: /assets/img/snaps/40.jpg
       caption: Jacaranda
-    - src: /assets/img/snaps/41.jpg
-      caption: Spread
     - src: /assets/img/snaps/42.jpg
       caption: The big one
+    - src: /assets/img/snaps/84.jpg
+      caption: Fallen leaves
+    - src: /assets/img/snaps/100.jpg
+      caption: Rain tree
+    - src: /assets/img/snaps/120.jpg
+      caption: Rain tree grove
 
 - id: places
   title: Places
@@ -147,16 +181,54 @@
       caption: Road by the flats
     - src: /assets/img/snaps/49.jpg
       caption: The strip
-    - src: /assets/img/snaps/50.jpg
-      caption: Tracks and hills
     - src: /assets/img/snaps/51.jpg
       caption: Blue barrage
-    - src: /assets/img/snaps/52.jpg
-      caption: Paddy
     - src: /assets/img/snaps/53.jpg
       caption: Through the mangroves
     - src: /assets/img/snaps/54.jpg
       caption: Another turn
+    - src: /assets/img/snaps/91.jpg
+      caption: Lake under the branches
+    - src: /assets/img/snaps/119.jpg
+      caption: Vidhana Soudha
+
+- id: mountains
+  title: Mountains
+  snaps:
+    - src: /assets/img/snaps/50.jpg
+      caption: Tracks and hills
+    - src: /assets/img/snaps/86.jpg
+      caption: Rocks and clouds
+    - src: /assets/img/snaps/87.jpg
+      caption: Waterfall in the distance
+    - src: /assets/img/snaps/88.jpg
+      caption: Valley view
+    - src: /assets/img/snaps/89.jpg
+      caption: Green ridges
+    - src: /assets/img/snaps/103.jpg
+      caption: Town below the clouds
+    - src: /assets/img/snaps/104.jpg
+      caption: Colourful houses on the slope
+    - src: /assets/img/snaps/107.jpg
+      caption: Falls on the slope
+    - src: /assets/img/snaps/108.jpg
+      caption: Valley, wide open
+    - src: /assets/img/snaps/110.jpg
+      caption: Rock face in the forest
+    - src: /assets/img/snaps/111.jpg
+      caption: Ridge and clouds
+
+- id: field
+  title: Field
+  snaps:
+    - src: /assets/img/snaps/52.jpg
+      caption: Paddy
+    - src: /assets/img/snaps/93.jpg
+      caption: Lone tree in the paddy
+    - src: /assets/img/snaps/101.jpg
+      caption: Hill beyond the paddy
+    - src: /assets/img/snaps/102.jpg
+      caption: Palms and paddy
 
 - id: sunsets
   title: Sunrise / Sunset
@@ -171,10 +243,22 @@
       caption: Moon in the branches
     - src: /assets/img/snaps/59.jpg
       caption: Evening sea
-    - src: /assets/img/snaps/60.jpg
-      caption: Crescent
     - src: /assets/img/snaps/61.jpg
       caption: Light behind the cloud
+    - src: /assets/img/snaps/82.jpg
+      caption: Sun through the trees
+    - src: /assets/img/snaps/112.jpg
+      caption: Sunset over the skyline
+    - src: /assets/img/snaps/113.jpg
+      caption: Dusk on the seafront
+    - src: /assets/img/snaps/114.jpg
+      caption: Sun on the shore
+
+- id: sky
+  title: Sky
+  snaps:
+    - src: /assets/img/snaps/85.jpg
+      caption: Cloud and lamp post
 
 - id: temples
   title: Temples
