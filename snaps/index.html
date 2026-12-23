@@ -1,53 +1,92 @@
 ---
 layout: default
-title: "Aboorva Devarajan: Random Snaps"
-header_title: Random Snaps
+title: "Aboorva Devarajan: A Visual Journal"
+header_title: A Visual Journal
 include_header: snaps_header.html
 nav_item: snaps
+render_with_liquid: true
 ---
 {% include analytics.html %}
 
 <style>
+/* =====================================
+   PAGE AND INTRODUCTION
+===================================== */
+
 .snaps-page {
   max-width: 1100px;
   margin: 0 auto;
 }
 
-.snaps-intro h1 {
-  margin-bottom: 0.35rem;
+.snaps-intro {
+  max-width: 740px;
+  padding: 2.5rem 0 2rem;
 }
 
-.snaps-intro p {
-  color: #666;
-  margin: 0 0 1.4rem;
-  line-height: 1.5;
+.snaps-intro .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #999;
+  margin-bottom: 0.8rem;
 }
+
+.snaps-intro h1 {
+  font-size: clamp(2.3rem, 5vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  margin: 0 0 0.55rem;
+}
+
+.snaps-intro .subtitle {
+  font-size: 1.15rem;
+  color: #777;
+  margin: 0 0 1rem;
+}
+
+.snaps-intro .description {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* =====================================
+   CATEGORY FILTERS
+===================================== */
 
 .snap-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 1.75rem;
+  gap: 0.55rem;
+  margin: 0 0 2rem;
   position: sticky;
   top: 0.6rem;
   z-index: 5;
-  padding: 0.55rem 0;
-  background: linear-gradient(#fff 70%, rgba(255,255,255,0));
+  padding: 0.8rem 0;
+  background: linear-gradient(
+    #fff 75%,
+    rgba(255,255,255,0)
+  );
 }
 
 .snap-filter {
-  border: 1px solid #ddd;
-  background: #fff;
-  color: #444;
+  border: 1px solid #e2e2e2;
+  background: rgba(255,255,255,0.95);
+  color: #555;
   border-radius: 999px;
-  padding: 0.35rem 0.9rem;
-  font-size: 0.88rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.86rem;
   cursor: pointer;
-  line-height: 1.3;
+  line-height: 1.4;
+  transition: all 0.2s ease;
 }
 
 .snap-filter:hover {
   border-color: #999;
+  transform: translateY(-2px);
 }
 
 .snap-filter.is-active {
@@ -56,29 +95,40 @@ nav_item: snaps
   color: #fff;
 }
 
+/* =====================================
+   PHOTOGRAPH GALLERY
+===================================== */
+
 .snap-section {
-  margin-bottom: 2.4rem;
+  margin-bottom: 3rem;
+  scroll-margin-top: 5rem;
 }
 
 .snap-section h2 {
-  font-size: 1.35rem;
-  margin: 0 0 0.9rem;
-  letter-spacing: 0.02em;
+  font-size: 1.45rem;
+  font-weight: 500;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
 }
 
 .snap-masonry {
   columns: 3;
-  column-gap: 0.85rem;
+  column-gap: 0.9rem;
 }
 
 .snap-card {
   break-inside: avoid;
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.9rem;
   position: relative;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
-  background: #111;
-  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  background: #eee;
+  box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+  transition: box-shadow 0.3s ease;
+}
+
+.snap-card:hover {
+  box-shadow: 0 10px 28px rgba(0,0,0,0.14);
 }
 
 .snap-card a {
@@ -92,7 +142,7 @@ nav_item: snaps
   height: auto;
   display: block;
   cursor: zoom-in;
-  transition: transform 0.35s ease;
+  transition: transform 0.5s cubic-bezier(.2,.7,.3,1);
 }
 
 .snap-card:hover img {
@@ -105,58 +155,88 @@ nav_item: snaps
   right: 0;
   bottom: 0;
   margin: 0;
-  padding: 1.6rem 0.7rem 0.65rem;
+  padding: 2.5rem 0.8rem 0.75rem;
   color: #fff;
-  font-size: 0.82rem;
-  background: linear-gradient(transparent, rgba(0,0,0,0.72));
+  font-size: 0.83rem;
+  line-height: 1.4;
+  background: linear-gradient(
+    transparent,
+    rgba(0,0,0,0.72)
+  );
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
 }
 
-.snap-card:hover .caption {
-  opacity: 1;
+@media (hover: hover) {
+  .snap-card:hover .caption {
+    opacity: 1;
+  }
 }
+
+/* =====================================
+   LIGHTBOX
+===================================== */
 
 .lb-overlay {
   display: none;
   position: fixed;
   z-index: 9999;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.92);
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 3.5rem;
+  inset: 0;
+  background: rgba(0,0,0,0.96);
+  overflow-y: auto;
   box-sizing: border-box;
+  padding: 3.5rem 1.5rem 2rem;
 }
 
 .lb-overlay.is-open {
+  display: block;
+}
+
+.lb-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100%;
+}
+
+.lb-image-wrap {
+  width: 100%;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .lb-overlay img {
   max-width: 100%;
-  max-height: 85vh;
+  max-height: 55vh;
   object-fit: contain;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.5);
 }
 
 .lb-caption {
-  position: absolute;
-  bottom: 1rem;
-  left: 0;
-  right: 0;
-  text-align: center;
   color: #fff;
-  font-size: 0.95em;
-  padding: 0 1rem;
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 1rem 0 1.5rem;
+  line-height: 1.5;
+}
+
+.lb-counter {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.5rem;
+  color: rgba(255,255,255,0.75);
+  font-size: 0.85rem;
 }
 
 .lb-btn {
-  position: absolute;
-  top: 50%;
+  position: fixed;
+  top: 28%;
   transform: translateY(-50%);
   background: transparent;
   border: none;
@@ -173,11 +253,16 @@ nav_item: snaps
   opacity: 1;
 }
 
-.lb-prev { left: 0.5rem; }
-.lb-next { right: 0.5rem; }
+.lb-prev {
+  left: 0.5rem;
+}
+
+.lb-next {
+  right: 0.5rem;
+}
 
 .lb-close {
-  position: absolute;
+  position: fixed;
   top: 0.75rem;
   right: 1rem;
   background: transparent;
@@ -186,7 +271,54 @@ nav_item: snaps
   font-size: 2rem;
   cursor: pointer;
   opacity: 0.85;
+  z-index: 2;
 }
+
+/* =====================================
+   PHOTO DISCUSSION
+===================================== */
+
+.photo-discussion {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 2rem;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 12px;
+  color: #222;
+  box-sizing: border-box;
+}
+
+.photo-discussion h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 0 0 0.4rem;
+}
+
+.photo-discussion > p {
+  color: #777;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0 0 1.5rem;
+}
+
+.photo-discussion .giscus {
+  width: 100%;
+}
+
+.photo-discussion .discussion-status {
+  color: #777;
+  font-size: 0.85rem;
+  padding: 0.5rem 0;
+}
+
+.photo-discussion .giscus-frame {
+  width: 100%;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 860px) {
   .snap-masonry {
@@ -195,131 +327,688 @@ nav_item: snaps
 }
 
 @media (max-width: 520px) {
+  .snaps-intro {
+    padding: 1.5rem 0;
+  }
+
   .snap-masonry {
-    columns: 1;
+    columns: 2;
+    column-gap: 0.55rem;
+  }
+
+  .snap-card {
+    margin-bottom: 0.55rem;
+    border-radius: 8px;
   }
 
   .snap-card .caption {
     opacity: 1;
+    font-size: 0.75rem;
+    padding: 2rem 0.55rem 0.55rem;
+  }
+
+  .snap-filters {
+    gap: 0.4rem;
+  }
+
+  .snap-filter {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .lb-overlay {
+    padding: 3.5rem 0.75rem 1rem;
+  }
+
+  .lb-overlay img {
+    max-height: 38vh;
+  }
+
+  .lb-image-wrap {
+    min-height: 150px;
+  }
+
+  .lb-btn {
+    font-size: 1.8rem;
+    top: 20%;
+  }
+
+  .photo-discussion {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snap-card,
+  .snap-card img,
+  .snap-card .caption,
+  .snap-filter {
+    transition: none;
   }
 }
 </style>
 
+
+<!-- =====================================
+     INTRODUCTION
+===================================== -->
+
 <div class="snaps-page">
+
   <div class="snaps-intro" id="home">
-    <p>Flowers, birds, animals, trees, places, sunrise, sunset, temples. Click any photo to open it larger.</p>
+
+    <div class="eyebrow">
+      Some photos I've taken along the way
+    </div>
+
+    <h1>A Visual Journal.</h1>
+
+    <p class="subtitle">
+      Little things I've enjoyed capturing.
+    </p>
+
+    <p class="description">
+      I enjoy taking pictures of things around me —
+      flowers, birds, trees, animals, places I've visited,
+      beautiful sunsets and little details that I happen
+      to notice.
+
+      I'm no professional photographer. These are simply
+      photographs I've taken along the way, mostly because
+      something caught my eye and I wanted to capture it.
+    </p>
+
   </div>
 
-  <div class="snap-filters" role="tablist" aria-label="Filter snaps">
-    <button type="button" class="snap-filter is-active" data-filter="all">All</button>
+
+  <!-- =====================================
+       CATEGORY FILTERS
+  ====================================== -->
+
+  <div class="snap-filters"
+       role="group"
+       aria-label="Filter photographs">
+
+    <button type="button"
+            class="snap-filter is-active"
+            data-filter="all"
+            aria-pressed="true">
+      All
+    </button>
+
     {% for group in site.data.snaps %}
-    <button type="button" class="snap-filter" data-filter="{{ group.id }}">{{ group.title }}</button>
+
+    <button type="button"
+            class="snap-filter"
+            data-filter="{{ group.id }}"
+            aria-pressed="false">
+      {{ group.title }}
+    </button>
+
     {% endfor %}
+
   </div>
+
+
+  <!-- =====================================
+       PHOTO COLLECTIONS
+  ====================================== -->
 
   {% for group in site.data.snaps %}
-  <section class="snap-section" data-category="{{ group.id }}">
+
+  <section class="snap-section"
+           data-category="{{ group.id }}">
+
     <h2>{{ group.title }}</h2>
+
     <div class="snap-masonry">
+
       {% for snap in group.snaps %}
+
       <figure class="snap-card">
-        <a href="{{ snap.src }}" class="lb-trigger" data-caption="{{ snap.caption }}">
-          <img src="{{ snap.src }}" alt="{{ snap.caption }}">
+
+        <a href="{{ snap.src }}"
+           class="lb-trigger"
+           data-caption="{{ snap.caption | escape }}"
+           aria-label="View {{ snap.caption | escape }}">
+
+          <img src="{{ snap.src }}"
+               alt="{{ snap.caption | escape }}"
+               loading="lazy"
+               decoding="async">
+
         </a>
-        <figcaption class="caption">{{ snap.caption }}</figcaption>
+
+        <figcaption class="caption">
+          {{ snap.caption }}
+        </figcaption>
+
       </figure>
+
       {% endfor %}
+
     </div>
+
   </section>
+
   {% endfor %}
+
 </div>
 
-<div class="lb-overlay" id="lb-overlay" aria-hidden="true">
-  <button type="button" class="lb-close" id="lb-close" aria-label="Close">&times;</button>
-  <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">&#10094;</button>
-  <img id="lb-image" src="" alt="">
-  <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next">&#10095;</button>
-  <div class="lb-caption" id="lb-caption"></div>
+
+<!-- =====================================
+     LIGHTBOX WITH INDIVIDUAL DISCUSSIONS
+===================================== -->
+
+<div class="lb-overlay"
+     id="lb-overlay"
+     aria-hidden="true"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Photograph viewer">
+
+  <span class="lb-counter" id="lb-counter"></span>
+
+  <button type="button"
+          class="lb-close"
+          id="lb-close"
+          aria-label="Close photograph">
+    &times;
+  </button>
+
+  <button type="button"
+          class="lb-btn lb-prev"
+          id="lb-prev"
+          aria-label="Previous photograph">
+    &#10094;
+  </button>
+
+  <button type="button"
+          class="lb-btn lb-next"
+          id="lb-next"
+          aria-label="Next photograph">
+    &#10095;
+  </button>
+
+  <div class="lb-content">
+
+    <div class="lb-image-wrap">
+
+      <img id="lb-image" src="" alt="">
+
+    </div>
+
+    <div class="lb-caption" id="lb-caption"></div>
+
+    <!-- Individual photo comments -->
+
+    <section class="photo-discussion"
+             aria-label="Comments for this photograph">
+
+      <h3>Discuss this photo</h3>
+
+      <p>
+        Have something to say about this photograph?
+        Feel free to leave a comment.
+      </p>
+
+      <div class="discussion-status"
+           id="discussion-status"
+           aria-live="polite">
+        Comments will appear here.
+      </div>
+
+      <div class="giscus" id="photo-giscus"></div>
+
+    </section>
+
+  </div>
+
 </div>
+
+
+<!-- =====================================
+     FILTERS, LIGHTBOX AND GISCUS
+===================================== -->
 
 <script>
 (function () {
-  var filters = Array.prototype.slice.call(document.querySelectorAll('.snap-filter'));
-  var sections = Array.prototype.slice.call(document.querySelectorAll('.snap-section'));
+
+  /* ==================================
+     CATEGORY FILTERS
+  ================================== */
+
+  var filters = Array.prototype.slice.call(
+    document.querySelectorAll('.snap-filter')
+  );
+
+  var sections = Array.prototype.slice.call(
+    document.querySelectorAll('.snap-section')
+  );
 
   filters.forEach(function (btn) {
+
     btn.addEventListener('click', function () {
+
       var id = btn.getAttribute('data-filter');
-      filters.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-      sections.forEach(function (section) {
-        section.style.display = (id === 'all' || section.getAttribute('data-category') === id) ? '' : 'none';
+
+      filters.forEach(function (b) {
+
+        var active = b === btn;
+
+        b.classList.toggle('is-active', active);
+
+        b.setAttribute(
+          'aria-pressed',
+          active ? 'true' : 'false'
+        );
+
       });
+
+      sections.forEach(function (section) {
+
+        section.style.display =
+          (id === 'all' ||
+           section.getAttribute('data-category') === id)
+            ? ''
+            : 'none';
+
+      });
+
     });
+
   });
 
-  var triggers = Array.prototype.slice.call(document.querySelectorAll('.lb-trigger'));
+
+  /* ==================================
+     LIGHTBOX ELEMENTS
+  ================================== */
+
+  var triggers = Array.prototype.slice.call(
+    document.querySelectorAll('.lb-trigger')
+  );
+
   if (!triggers.length) return;
 
   var overlay = document.getElementById('lb-overlay');
   var image = document.getElementById('lb-image');
   var caption = document.getElementById('lb-caption');
+  var counter = document.getElementById('lb-counter');
+
   var btnClose = document.getElementById('lb-close');
   var btnPrev = document.getElementById('lb-prev');
   var btnNext = document.getElementById('lb-next');
+
+  var discussionStatus =
+    document.getElementById('discussion-status');
+
   var index = 0;
+  var previousFocus = null;
+
 
   function visibleTriggers() {
+
     return triggers.filter(function (link) {
+
       var section = link.closest('.snap-section');
+
       return !section || section.style.display !== 'none';
+
     });
+
   }
+
+
+  /* ==================================
+     GISCUS CONFIGURATION
+  ================================== */
+
+  var giscusStarted = false;
+  var giscusReady = false;
+  var giscusObserver = null;
+
+  var currentTerm = '';
+  var initialTerm = '';
+
+  var giscusContainer =
+    document.getElementById('photo-giscus');
+
+
+  /*
+   * Send a configuration update to the
+   * existing Giscus iframe.
+   */
+
+  function updateGiscus(term) {
+
+    currentTerm = term;
+
+    if (!giscusReady) return;
+
+    var iframe = giscusContainer.querySelector(
+      'iframe.giscus-frame'
+    );
+
+    if (!iframe || !iframe.contentWindow) return;
+
+    iframe.contentWindow.postMessage(
+      {
+        giscus: {
+          setConfig: {
+            term: term
+          }
+        }
+      },
+      'https://giscus.app'
+    );
+
+    discussionStatus.textContent =
+      'Loading this photograph\'s discussion...';
+
+  }
+
+
+  /*
+   * Load Giscus only once.
+   * Reuse the same iframe for all photos.
+   */
+
+  function loadGiscus(term) {
+
+    currentTerm = term;
+
+    if (giscusStarted) {
+
+      updateGiscus(term);
+
+      return;
+
+    }
+
+    giscusStarted = true;
+    initialTerm = term;
+
+    discussionStatus.textContent =
+      'Loading comments...';
+
+    /*
+     * Observe the Giscus iframe when it
+     * is created by the external script.
+     */
+
+    giscusObserver = new MutationObserver(function () {
+
+      var iframe = giscusContainer.querySelector(
+        'iframe.giscus-frame'
+      );
+
+      if (!iframe) return;
+
+      giscusObserver.disconnect();
+
+      iframe.addEventListener('load', function () {
+
+        giscusReady = true;
+
+        /*
+         * If the visitor navigated to another
+         * photograph while Giscus was loading,
+         * switch to the latest photograph.
+         */
+
+        if (currentTerm !== initialTerm) {
+          updateGiscus(currentTerm);
+        }
+
+        discussionStatus.textContent =
+          'Join the conversation about this photo.';
+
+      }, { once: true });
+
+    });
+
+    giscusObserver.observe(giscusContainer, {
+      childList: true,
+      subtree: true
+    });
+
+
+    var script = document.createElement('script');
+
+    script.src = 'https://giscus.app/client.js';
+
+    script.setAttribute(
+      'data-repo',
+      'AboorvaDevarajan/aboorvadevarajan.github.io'
+    );
+
+    script.setAttribute(
+      'data-repo-id',
+      'MDEwOlJlcG9zaXRvcnkzNTExMDQ3Mg=='
+    );
+
+    script.setAttribute(
+      'data-category',
+      'General'
+    );
+
+    script.setAttribute(
+      'data-category-id',
+      'DIC_kwDOAhe-SM4DOJmL'
+    );
+
+    script.setAttribute(
+      'data-mapping',
+      'specific'
+    );
+
+    script.setAttribute(
+      'data-term',
+      term
+    );
+
+    script.setAttribute(
+      'data-strict',
+      '0'
+    );
+
+    script.setAttribute(
+      'data-reactions-enabled',
+      '1'
+    );
+
+    script.setAttribute(
+      'data-emit-metadata',
+      '0'
+    );
+
+    script.setAttribute(
+      'data-input-position',
+      'bottom'
+    );
+
+    script.setAttribute(
+      'data-theme',
+      'preferred_color_scheme'
+    );
+
+    script.setAttribute(
+      'data-lang',
+      'en'
+    );
+
+    script.setAttribute(
+      'crossorigin',
+      'anonymous'
+    );
+
+    script.async = true;
+
+    script.onerror = function () {
+
+      discussionStatus.textContent =
+        'Unable to load comments. Please try again later.';
+
+    };
+
+    giscusContainer.appendChild(script);
+
+  }
+
+
+  /* ==================================
+     OPEN PHOTOGRAPH
+  ================================== */
 
   function openAt(i, list) {
+
     var items = list || visibleTriggers();
+
     if (!items.length) return;
+
     index = (i + items.length) % items.length;
+
     var link = items[index];
-    image.src = link.getAttribute('href');
-    image.alt = (link.querySelector('img') && link.querySelector('img').alt) || '';
-    caption.textContent = link.getAttribute('data-caption') || '';
+
+    image.src = link.href;
+
+    image.alt =
+      (link.querySelector('img') &&
+       link.querySelector('img').alt) || '';
+
+    caption.textContent =
+      link.getAttribute('data-caption') || '';
+
+    counter.textContent =
+      (index + 1) + ' / ' + items.length;
+
+    /*
+     * Stable, unique discussion identifier.
+     * The same image always maps to the
+     * same GitHub Discussion.
+     */
+
+    var photoTerm = 'snaps-photo:' + link.href;
+
+    loadGiscus(photoTerm);
+
     overlay.classList.add('is-open');
+
     overlay.setAttribute('aria-hidden', 'false');
+
     document.body.style.overflow = 'hidden';
+
   }
+
+
+  /* ==================================
+     CLOSE PHOTOGRAPH
+  ================================== */
 
   function closeLb() {
+
     overlay.classList.remove('is-open');
+
     overlay.setAttribute('aria-hidden', 'true');
+
     image.src = '';
+    image.alt = '';
+
     document.body.style.overflow = '';
+
+    if (previousFocus) {
+
+      previousFocus.focus();
+
+      previousFocus = null;
+
+    }
+
   }
 
+
+  /* ==================================
+     IMAGE CLICK EVENTS
+  ================================== */
+
   triggers.forEach(function (link) {
+
     link.addEventListener('click', function (e) {
+
       e.preventDefault();
+
+      previousFocus = link;
+
       var items = visibleTriggers();
+
       openAt(items.indexOf(link), items);
+
+      btnClose.focus();
+
     });
+
   });
 
+
+  /* ==================================
+     NAVIGATION BUTTONS
+  ================================== */
+
   btnClose.addEventListener('click', closeLb);
+
   btnPrev.addEventListener('click', function (e) {
+
     e.stopPropagation();
+
     openAt(index - 1);
+
   });
+
   btnNext.addEventListener('click', function (e) {
+
     e.stopPropagation();
+
     openAt(index + 1);
+
   });
+
+
+  /* ==================================
+     CLICK OUTSIDE TO CLOSE
+  ================================== */
+
   overlay.addEventListener('click', function (e) {
-    if (e.target === overlay) closeLb();
+
+    if (e.target === overlay) {
+      closeLb();
+    }
+
   });
+
+
+  /* ==================================
+     KEYBOARD NAVIGATION
+  ================================== */
+
   document.addEventListener('keydown', function (e) {
+
     if (!overlay.classList.contains('is-open')) return;
-    if (e.key === 'Escape') closeLb();
-    if (e.key === 'ArrowLeft') openAt(index - 1);
-    if (e.key === 'ArrowRight') openAt(index + 1);
+
+    if (e.key === 'Escape') {
+      closeLb();
+    }
+
+    if (e.key === 'ArrowLeft') {
+      openAt(index - 1);
+    }
+
+    if (e.key === 'ArrowRight') {
+      openAt(index + 1);
+    }
+
   });
+
+
 })();
 </script>
+
